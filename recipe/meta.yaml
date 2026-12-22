@@ -1,5 +1,5 @@
 {% set name = "fastai" %}
-{% set version = "2.8.12" %}
+{% set version = "2.8.15" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/fastai-{{ version }}.tar.gz
-  sha256: b995efbb1ade78c99cc228e65db7493a668eb10cfa4945e21d2e348d738aba04
+  sha256: f71c4c0a3a3d3c83920a67c32142a5752b6e6179e171256dc38e9466ddd76142
 
 build:
   entry_points:
@@ -20,7 +20,7 @@ requirements:
   host:
     - python {{ python_min }}
     - pip
-    - setuptools >=64
+    - setuptools >=77
   run:
     - python >={{ python_min }}
     - packaging
