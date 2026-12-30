@@ -9,6 +9,10 @@ Package license: Apache-2.0
 
 Summary: fastai simplifies training fast and accurate neural nets using modern best practices
 
+Development: https://github.com/fastai/fastai
+
+Documentation: https://docs.fast.ai/
+
 Current build status
 ====================
 
@@ -188,5 +192,6 @@ Feedstock Maintainers
 =====================
 
 * [@giswqs](https://github.com/giswqs/)
+* [@killua156](https://github.com/killua156/)
 * [@tonyhoo](https://github.com/tonyhoo/)
 
