@@ -1,0 +1,79 @@
+schema_version: 1
+
+context:
+  version: "2.9.8"
+
+package:
+  name: fastai
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/f/fastai/fastai-${{ version }}.tar.gz
+  sha256: 4bb7c6f21672150089a5a5b9e51c4830dfa8ec2948b3acd5c95cccea320aac9c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    # declared upstream, but the function is gone from fastai.distributed so it can't be tested
+    entry_points:
+      - configure_accelerate = fastai.distributed:configure_accelerate
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77
+  run:
+    - python >=${{ python_min }}
+    - fastdownload >=0.0.8,<2
+    - fastcore >=2.2.22
+    - fasttransform >=0.0.3
+    - torchvision >=0.11
+    - matplotlib-base
+    - pandas
+    - requests
+    - pyyaml
+    - fastprogress >=0.2.4
+    - pillow >=9.0.0
+    - scikit-learn
+    - scipy
+    - spacy <4
+    - packaging
+    - plum-dispatch <2.10
+    - cloudpickle
+    - pytorch >=1.10,<3
+
+tests:
+  - python:
+      imports:
+        - fastai
+        - fastai.vision.all
+        - fastai.tabular.all
+        - fastai.text.all
+        - fastai.collab
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  # fastai.distributed needs accelerate, which is an optional dependency upstream
+  - script:
+      - python -c "import fastai.distributed"
+    requirements:
+      run:
+        - accelerate >=0.21
+
+about:
+  homepage: https://github.com/fastai/fastai
+  repository: https://github.com/fastai/fastai
+  documentation: https://docs.fast.ai
+  summary: fastai simplifies training fast and accurate neural nets using modern best practices
+  license: Apache-2.0
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - tonyhoo
+    - giswqs
+    - killua156
